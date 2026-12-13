@@ -1,0 +1,139 @@
+{
+ "measured": "2026-12-13, 8-vCPU Linux VM, Python 3.13.5, xPack arm-none-eabi-gcc 15.2.1, MicroPython 52a96d35 ports/bare-arm",
+ "graph_vs_relocations": [
+  {
+   "elf": "v1.relocs.elf",
+   "symbols": 7,
+   "code_edges": 7,
+   "reloc_edges": 7,
+   "shared": 7,
+   "missed": [],
+   "extra": [],
+   "code_graph_ms": 0.4
+  },
+  {
+   "elf": "v2.relocs.elf",
+   "symbols": 129,
+   "code_edges": 222,
+   "reloc_edges": 220,
+   "shared": 220,
+   "missed": [],
+   "extra": [
+    [
+     "__aeabi_cdrcmple",
+     "__cmpdf2"
+    ],
+    [
+     "__mprec_tens",
+     "_impure_ptr"
+    ]
+   ],
+   "code_graph_ms": 4.4
+  },
+  {
+   "elf": "base-relocs.elf",
+   "symbols": 784,
+   "code_edges": 2316,
+   "reloc_edges": 2316,
+   "shared": 2316,
+   "missed": [],
+   "extra": [],
+   "code_graph_ms": 36.9
+  },
+  {
+   "elf": "struct-relocs.elf",
+   "symbols": 806,
+   "code_edges": 2386,
+   "reloc_edges": 2386,
+   "shared": 2386,
+   "missed": [],
+   "extra": [],
+   "code_graph_ms": 36.1
+  },
+  {
+   "elf": "set-relocs.elf",
+   "symbols": 847,
+   "code_edges": 2499,
+   "reloc_edges": 2499,
+   "shared": 2499,
+   "missed": [],
+   "extra": [],
+   "code_graph_ms": 39.1
+  }
+ ],
+ "diffs": [
+  {
+   "case": "fw v1->v2",
+   "flash_delta": 15572,
+   "new_symbols": 122,
+   "grown": 0,
+   "shrunk": 1,
+   "removed_syms": 0,
+   "symbol_diff_rows": 123,
+   "groups": 6,
+   "rollup_rows": 1,
+   "top_rollup": [
+    [
+     "main"
+    ],
+    16181,
+    [
+     "__aeabi_ddiv",
+     "__floatsidf",
+     "snprintf"
+    ]
+   ],
+   "top_share": 1.0,
+   "ms": 8
+  },
+  {
+   "case": "mpy base->struct",
+   "flash_delta": 1632,
+   "new_symbols": 22,
+   "grown": 4,
+   "shrunk": 0,
+   "removed_syms": 0,
+   "symbol_diff_rows": 26,
+   "groups": 1,
+   "rollup_rows": 1,
+   "top_rollup": [
+    [
+     "mp_module_get_builtin"
+    ],
+    1478,
+    [
+     "mp_builtin_extensible_module_map"
+    ]
+   ],
+   "top_share": 1.0,
+   "ms": 100
+  },
+  {
+   "case": "mpy base->set",
+   "flash_delta": 2972,
+   "new_symbols": 63,
+   "grown": 7,
+   "shrunk": 2,
+   "removed_syms": 0,
+   "symbol_diff_rows": 72,
+   "groups": 38,
+   "rollup_rows": 2,
+   "top_rollup": [
+    [
+     "mp_execute_bytecode",
+     "mp_module_builtins_globals_table"
+    ],
+    2552,
+    [
+     "mp_obj_new_set",
+     "mp_obj_set_store",
+     "mp_type_frozenset",
+     "mp_type_set"
+    ]
+   ],
+   "top_share": 0.986,
+   "ms": 114
+  }
+ ],
+ "riscv_relocs_only": "rv32imac newlib-nano snprintf %f example (riscv-none-elf-gcc 14.2.0, --emit-relocs): why _dtoa_r = _start -> main -> snprintf -> _svfprintf_r -> _printf_float -> __cvt -> _dtoa_r; not in CI"
+}
