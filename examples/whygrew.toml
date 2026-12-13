@@ -1,0 +1,11 @@
+# Budget for the example firmware. Every key is optional.
+[limits]            # absolute size after the change; flash counts .data twice (load image + RAM)
+flash = "64K"
+ram = "16K"
+
+[growth]            # what one pull request may add
+total = "2K"        # whole image
+cluster = "1K"      # one group of new symbols
+
+[deny]              # must never become reachable; the report shows who pulled them in
+symbols = ["malloc", "_dtoa_r", "_printf_float"]

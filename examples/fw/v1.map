@@ -1,0 +1,135 @@
+Archive member included to satisfy reference by file (symbol)
+
+<toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libg_nano.a(libc_a-strlen.o)
+                              app.o (strlen)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 startup.o
+ .data          0x00000000        0x0 startup.o
+ .bss           0x00000000        0x0 startup.o
+ .text          0x00000000        0x0 app.o
+ .data          0x00000000        0x0 app.o
+ .bss           0x00000000        0x0 app.o
+ .data          0x00000000        0x0 <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libg_nano.a(libc_a-strlen.o)
+ .bss           0x00000000        0x0 <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libg_nano.a(libc_a-strlen.o)
+ .ARM.extab     0x00000000        0x0 <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libg_nano.a(libc_a-strlen.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00010000         xr
+RAM              0x20000000         0x00004000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD startup.o
+LOAD app.o
+START GROUP
+LOAD <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m/nofp/libgcc.a
+LOAD <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libg_nano.a
+LOAD <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a
+END GROUP
+START GROUP
+LOAD <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m/nofp/libgcc.a
+LOAD <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a
+LOAD <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libnosys.a
+END GROUP
+START GROUP
+LOAD <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m/nofp/libgcc.a
+LOAD <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc_nano.a
+LOAD <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libnosys.a
+END GROUP
+                0x20004000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x08000000       0x40
+ *(.isr_vector)
+ .isr_vector    0x08000000       0x40 startup.o
+                0x08000000                vectors
+
+.text           0x08000040      0x210
+ *(.text*)
+ .text.Default_Handler
+                0x08000040        0x2 startup.o
+                0x08000040                HardFault_Handler
+                0x08000040                Default_Handler
+ *fill*         0x08000042        0x2 
+ .text.Reset_Handler
+                0x08000044       0x40 startup.o
+                0x08000044                Reset_Handler
+ .text.SysTick_Handler
+                0x08000084       0x10 app.o
+                0x08000084                SysTick_Handler
+ .text.startup.main
+                0x08000094       0xa8 app.o
+                0x08000094                main
+ .text          0x0800013c       0x10 <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libg_nano.a(libc_a-strlen.o)
+                0x0800013c                strlen
+ *(.rodata*)
+ .rodata.main.str1.1
+                0x0800014c        0x3 app.o
+ .rodata        0x0800014f      0x100 app.o
+ *(.init)
+ *(.fini)
+                0x08000250                        . = ALIGN (0x4)
+ *fill*         0x0800024f        0x1 
+
+.glue_7         0x08000250        0x0
+ .glue_7        0x08000250        0x0 linker stubs
+
+.glue_7t        0x08000250        0x0
+ .glue_7t       0x08000250        0x0 linker stubs
+
+.vfp11_veneer   0x08000250        0x0
+ .vfp11_veneer  0x08000250        0x0 linker stubs
+
+.v4_bx          0x08000250        0x0
+ .v4_bx         0x08000250        0x0 linker stubs
+
+.iplt           0x08000250        0x0
+ .iplt          0x08000250        0x0 startup.o
+
+.ARM.exidx      0x08000250        0x8
+ *(.ARM.exidx*)
+ .ARM.exidx     0x08000250        0x8 <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libg_nano.a(libc_a-strlen.o)
+                0x08000258                        _sidata = LOADADDR (.data)
+
+.rel.dyn        0x08000258        0x0
+ .rel.iplt      0x08000258        0x0 startup.o
+
+.data           0x20000000        0x0 load address 0x08000258
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+
+.igot.plt       0x20000000        0x0 load address 0x08000258
+ .igot.plt      0x20000000        0x0 startup.o
+
+.bss            0x20000000        0x4 load address 0x08000258
+                0x20000000                        _sbss = .
+ *(.bss*)
+ .bss.ticks     0x20000000        0x4 app.o
+ *(COMMON)
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _ebss = .
+                0x20000004                        end = .
+                0x20000004                        _end = .
+OUTPUT(v1.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x00000000       0x39
+ .comment       0x00000000       0x39 startup.o
+                                 0x3a (size before relaxing)
+ .comment       0x00000039        0x0 app.o
+                                 0x3a (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x2c
+ .ARM.attributes
+                0x00000000       0x2e startup.o
+ .ARM.attributes
+                0x0000002e       0x2e app.o
+ .ARM.attributes
+                0x0000005c       0x17 <toolchain>/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libg_nano.a(libc_a-strlen.o)
