@@ -1,0 +1,55 @@
+name: test
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest -v
+      - run: python -m whygrew diff examples/fw/v1.elf examples/fw/v2.elf --old-map examples/fw/v1.map --new-map examples/fw/v2.map
+
+  firmware:
+    # rebuild everything with Ubuntu's own arm-none-eabi-gcc (a different version than the fixtures)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-arm-none-eabi libnewlib-arm-none-eabi > /dev/null
+      - run: arm-none-eabi-gcc --version | head -1
+      - name: example firmware, graph vs relocations
+        run: |
+          ./examples/fw/build.sh
+          python3 scripts/graph_check.py examples/fw/v1.relocs.elf examples/fw/v2.relocs.elf
+          python3 -m whygrew diff examples/fw/v1.elf examples/fw/v2.elf --new-map examples/fw/v2.map
+      - name: MicroPython bare-arm, graph vs relocations and two config changes
+        run: ./scripts/bench_micropython.sh
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: wg
+        uses: ./
+        continue-on-error: true
+        with:
+          old: examples/fw/v1.elf
+          new: examples/fw/v2.elf
+          new-map: examples/fw/v2.map
+          budget: examples/whygrew.toml
+      - name: the example budget must fail (v2 links _dtoa_r)
+        env:
+          FAILED: ${{ steps.wg.outputs.failed }}
+        run: |
+          test "$FAILED" = "true"
+          grep -q "_dtoa_r is linked" whygrew.md

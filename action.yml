@@ -1,0 +1,60 @@
+name: whygrew
+description: Explain firmware size growth in a pull request by the reference that pulled the bytes in, with budgets.
+branding:
+  icon: maximize-2
+  color: orange
+inputs:
+  old:
+    description: ELF from the base branch
+    required: true
+  new:
+    description: ELF from this change
+    required: true
+  old-map:
+    description: GNU ld map for the old ELF (optional, ties symbols that share an input section)
+    required: false
+    default: ""
+  new-map:
+    description: GNU ld map for the new ELF
+    required: false
+    default: ""
+  budget:
+    description: TOML budget file (limits, growth, deny)
+    required: false
+    default: ""
+  report:
+    description: where to write the Markdown report
+    required: false
+    default: whygrew.md
+outputs:
+  report:
+    description: path of the Markdown report
+    value: ${{ steps.run.outputs.report }}
+  failed:
+    description: "true when a budget rule failed"
+    value: ${{ steps.run.outputs.failed }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        WG_OLD: ${{ inputs.old }}
+        WG_NEW: ${{ inputs.new }}
+        WG_OLD_MAP: ${{ inputs.old-map }}
+        WG_NEW_MAP: ${{ inputs.new-map }}
+        WG_BUDGET: ${{ inputs.budget }}
+        WG_REPORT: ${{ inputs.report }}
+      run: |
+        args=(diff "$WG_OLD" "$WG_NEW" --format md)
+        [ -n "$WG_OLD_MAP" ] && args+=(--old-map "$WG_OLD_MAP")
+        [ -n "$WG_NEW_MAP" ] && args+=(--new-map "$WG_NEW_MAP")
+        [ -n "$WG_BUDGET" ] && args+=(--budget "$WG_BUDGET")
+        set +e
+        PYTHONPATH="$GITHUB_ACTION_PATH" python3 -m whygrew "${args[@]}" > "$WG_REPORT"
+        rc=$?
+        set -e
+        cat "$WG_REPORT" >> "$GITHUB_STEP_SUMMARY"
+        echo "report=$WG_REPORT" >> "$GITHUB_OUTPUT"
+        if [ $rc -eq 1 ]; then echo "failed=true" >> "$GITHUB_OUTPUT"; elif [ $rc -eq 0 ]; then echo "failed=false" >> "$GITHUB_OUTPUT"; else exit $rc; fi
+        exit $rc
