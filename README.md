@@ -132,10 +132,15 @@ code-derived graph compared with the relocation graph:
 | MicroPython bare-arm + `MICROPY_PY_STRUCT` | 806 | 2,386 | 2,386 | 0 | 0 |
 | MicroPython bare-arm + sets | 847 | 2,499 | 2,499 | 0 | 0 |
 
-The two extras: `__aeabi_cdrcmple` branching into `__cmpdf2` inside libgcc's assembly (a real
+(xPack `arm-none-eabi-gcc` 15.2.1.) The two extras: `__aeabi_cdrcmple` branching into `__cmpdf2` inside libgcc's assembly (a real
 reference the assembler resolved, so there is no relocation for it), and one 8-byte constant in
 `__mprec_tens` whose bit pattern happens to equal the address of `_impure_ptr` (a false edge).
-Building the graph for MicroPython takes about 37 ms.
+CI rebuilds the example with Ubuntu's `arm-none-eabi-gcc` 14.2.1 and its newlib: 257 relocation
+edges, 0 missed, 8 extra. Six of those eight are calls to `static` functions in the same input
+section (`_dtoa_r` -> `quorem`, `_malloc_r` -> `sbrk_aligned`, ...), which the assembler resolves
+without leaving a relocation, so they are real; the other two are the same as above.
+MicroPython gives 2,316 / 2,386 / 2,499 shared edges and nothing missed or extra with both
+toolchains. Building the graph for MicroPython takes about 37 ms.
 
 **Is the output shorter?** Rows a symbol-by-symbol diff has to show (new + grown + shrunk +
 removed symbols) vs rows in whygrew's "who pulled it in" table, MicroPython at
