@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whygrew"
+version = "0.1.0"
+description = "Explain firmware size growth by the reference that pulled the bytes in"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Taha Kocpinar"}]
+keywords = ["embedded", "firmware", "elf", "binary-size", "linker", "cortex-m"]
+
+[project.scripts]
+whygrew = "whygrew.cli:main"
+
+[tool.setuptools]
+packages = ["whygrew"]
